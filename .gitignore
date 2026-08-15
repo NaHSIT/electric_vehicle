@@ -15,6 +15,7 @@ app/release/*.jks
 .gradle-home/
 .platformio-core/
 .pio/
+.tmp_scene/
 **/__pycache__/
 *.pyc
 
