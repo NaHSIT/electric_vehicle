@@ -1,0 +1,29 @@
+[Unit]
+Description=NIU G0 vehicle TCP gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vehicle-gateway
+Group=vehicle-gateway
+WorkingDirectory=/opt/vehicle-gateway
+EnvironmentFile=/etc/vehicle-gateway.env
+ExecStart=/usr/bin/python3 /opt/vehicle-gateway/vehicle_gateway.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0077
+ReadWritePaths=/var/lib/vehicle-gateway /var/log/vehicle-gateway
+
+[Install]
+WantedBy=multi-user.target

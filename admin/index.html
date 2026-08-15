@@ -1,0 +1,248 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>爱马士管理后台</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <style>
+    :root{font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;color:#182338;background:#f5f7fb;--blue:#3568e8;--line:#e6eaf0;--muted:#718096;--green:#20a56a;--red:#d9485f}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,textarea{font:inherit}.shell{display:flex;min-height:100vh}.side{width:232px;background:#15233b;color:#dce5f7;padding:26px 14px;flex:none}.brand{font-size:21px;font-weight:800;padding:0 16px 32px;color:#fff}.brand small{display:block;font-size:10px;font-weight:500;color:#91a2c2;letter-spacing:.12em;margin-top:5px}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#aebbd1;text-align:left;border-radius:9px;padding:12px 15px;cursor:pointer}.nav button.active,.nav button:hover{background:#2b4168;color:#fff}.nav-icon{display:inline-block;width:25px;color:#a8c0ff;font-style:normal}.main{flex:1;min-width:0}.top{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 38px}.top h1{font-size:19px;margin:0}.account{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}.avatar{width:32px;height:32px;border-radius:50%;background:#e8efff;color:var(--blue);display:grid;place-items:center;font-weight:700}.content{padding:30px 38px;max-width:1440px}.page{display:none}.page.active{display:block}.eyebrow{font-size:12px;color:#8390a5;margin-bottom:8px}.title{font-size:26px;line-height:1.3;margin:0 0 6px}.subtitle{color:#8390a5;margin:0 0 25px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat,.card{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 4px 15px #1f2d3d0b}.stat{padding:18px 20px}.stat-label{font-size:13px;color:var(--muted)}.stat-value{font-size:25px;font-weight:750;margin-top:9px}.stat-note{font-size:12px;color:var(--green);margin-top:5px}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}.card{padding:20px 22px}.card h2{font-size:15px;margin:0 0 15px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:15px}button,.button{border:0;border-radius:8px;padding:9px 14px;background:var(--blue);color:#fff;cursor:pointer;text-decoration:none;font-size:13px;font-weight:600}button.secondary,.button.secondary{background:#edf3ff;color:var(--blue)}button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}button.danger{background:#fff0f2;color:var(--red)}button:disabled{opacity:.55;cursor:not-allowed}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.table th{font-size:12px;color:#8390a5;background:#fafbfc}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 8px;font-size:12px;background:#f0f2f6;color:#667085}.pill.online{background:#e6f8ef;color:#198556}.pill.offline{background:#f1f3f6;color:#7b8798}.dot{width:7px;height:7px;border-radius:50%;background:currentColor}.empty,.message{color:var(--muted);padding:20px 0;font-size:13px}.release{border:1px solid var(--line);border-radius:10px;padding:15px;margin:12px 0}.release-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.release-meta{font-size:12px;color:var(--muted);line-height:1.7;margin:9px 0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}input,textarea{width:100%;border:1px solid #dbe1ea;border-radius:8px;padding:10px 12px;background:#fff;color:#182338}textarea{resize:vertical}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#f4f7fc,#eef3ff)}.login-box{width:min(430px,100%);background:#fff;border:1px solid var(--line);border-radius:17px;padding:38px 40px;box-shadow:0 18px 50px #283c641a}.login-logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,#4c7cff,#2458e7);display:grid;place-items:center;margin-bottom:23px;box-shadow:0 8px 18px #3268f238}.login-logo svg{width:39px;height:39px}.login-box h1{font-size:26px;margin:0 0 8px}.login-box p{color:#7c8799;font-size:14px;line-height:1.7;margin:0 0 25px}.login-box .field{margin-bottom:16px}.login-box input{height:46px;font-size:15px}.login-box button{width:100%;height:46px;margin-top:8px;font-size:14px}.error{color:var(--red);font-size:13px;line-height:1.5;margin-top:12px;min-height:20px}
+    .map-card{padding:0;overflow:hidden}.map-toolbar{padding:16px 18px 0}.map-toolbar .message{padding:0}.map-shell{position:relative;min-height:470px;margin-top:14px}.map{height:470px;width:100%;background:#edf2f7}.map-empty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#718096;font-size:14px;background:#f7f9fc}.map-empty.hidden{display:none}.vehicle-pin{width:34px!important;height:34px!important;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:#3568e8;border:3px solid #fff;box-shadow:0 3px 10px #1b3f9666;display:grid;place-items:center}.vehicle-pin.offline{background:#8792a5}.vehicle-pin span{transform:rotate(45deg);color:#fff;font-size:17px}.track-line{color:#3568e8}.location-list{padding:16px 18px}.location-list h3{font-size:14px;margin:0 0 9px}.location-list .message{padding:0}.coords{font-variant-numeric:tabular-nums;color:#526173}.mini-actions{display:flex;gap:6px}.mini-actions button{padding:6px 9px;font-size:12px}.events-table{max-height:480px;overflow:auto}.mobile-menu-button,.mobile-nav-backdrop{display:none}button:focus-visible,.button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3568e840;outline-offset:2px}
+    @media(max-width:1100px){.content{padding:24px 22px}.top{padding:0 22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+    @media(max-width:760px){.shell{display:block}.side{width:100%;padding:14px 12px 10px}.brand{font-size:18px;padding:0 8px 12px}.brand small{display:inline-block;margin:0 0 0 8px;font-size:9px}.nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.nav button{flex:0 0 auto;padding:10px 12px;white-space:nowrap}.nav-icon{width:20px}.main{width:100%}.top{height:auto;min-height:62px;padding:14px 18px}.top h1{font-size:18px}.content{padding:18px 14px}.title{font-size:23px}.form-grid{grid-template-columns:1fr}.map-shell,.map{height:400px;min-height:400px}}
+    @media(max-width:480px){.stats{grid-template-columns:1fr}.card{padding:16px}.stat{padding:15px 16px}.account span{display:none}.top h1{font-size:17px}.map-shell,.map{height:340px;min-height:340px}.table th,.table td{padding:9px 8px}.login-box{padding:30px 22px}}
+  .dropzone{border:1.5px dashed #b8c7e6;border-radius:10px;background:#f8faff;color:#6b7d9e;min-height:88px;padding:18px;text-align:center;cursor:pointer;display:grid;place-items:center;transition:.15s}.dropzone:hover,.dropzone.dragover{border-color:var(--blue);background:#eef4ff;color:var(--blue)}.dropzone strong{display:block;color:#344e83;font-size:14px}.dropzone small{display:block;margin-top:5px;color:inherit}
+  .raw-help{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:#526173;font-size:13px;line-height:1.65}.raw-help p{margin:0 0 8px}.raw-help p:last-child{margin-bottom:0}.raw-help b{color:#244fae;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
+  #rawDataTable .table{font-size:13px}#rawDataTable .table th{height:42px}#rawDataTable .table td{vertical-align:top;padding:13px 12px}#rawDataTable .table td:last-child{min-width:620px}#rawDataTable pre{margin:0;white-space:pre-wrap;word-break:break-word;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#334155;background:#f8fafc;border:1px solid #edf0f5;border-radius:7px;padding:9px 11px}
+  @media(max-width:760px){.content{overflow-x:hidden}.top{gap:10px}.account{min-width:0}.account .ghost{padding:8px 10px}.table-wrap{max-width:100%;overflow-x:auto}.mini-actions{flex-wrap:wrap}.release-head{align-items:flex-start;flex-direction:column}.map-toolbar .toolbar select{max-width:100%!important;width:100%}.map-toolbar .toolbar button{flex:1 1 auto}.login-wrap{padding:12px}.login-box{width:100%;max-width:none;padding:28px 20px;border-radius:14px}.login-box h1{font-size:24px;line-height:1.25}.login-box p{font-size:13px;margin-bottom:20px}}@media(max-width:420px){.side{padding-left:8px;padding-right:8px}.brand{padding-left:6px}.nav button{padding:9px 10px;font-size:12px}.nav-icon{width:17px}.content{padding:14px 10px}.title{font-size:22px}.subtitle{font-size:13px}.card{border-radius:11px}.top h1{font-size:16px}.top{padding-left:12px;padding-right:12px}}
+  /* Narrow-screen layout: keep the admin shell horizontal and prevent squeezed vertical text. */
+  @media (max-width: 760px){
+    html,body{width:100%;min-width:0;max-width:100%;overflow-x:hidden;writing-mode:horizontal-tb!important}
+    #appView.shell{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important}
+    #appView .side{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;overflow:hidden!important;padding:12px 10px 8px!important}
+    #appView .brand{width:100%!important;min-width:0!important;padding:0 6px 10px!important;white-space:nowrap!important;overflow:hidden!important}
+    #appView .brand small{display:inline!important;margin-left:7px!important;white-space:nowrap!important}
+    #appView .nav{display:flex!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;gap:5px!important;white-space:nowrap!important;scrollbar-width:none}
+    #appView .nav::-webkit-scrollbar{display:none}
+    #appView .nav button{display:block!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;white-space:nowrap!important;padding:9px 11px!important}
+    #appView .nav-icon{width:14px!important}
+    #appView .main{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}
+    #appView .top{width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:58px!important;padding:12px 14px!important;overflow:hidden!important}
+    #appView .top h1{min-width:0!important;max-width:60%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+    #appView .account{min-width:0!important;max-width:42%!important;overflow:hidden!important;white-space:nowrap!important}
+    #appView .content{width:100%!important;min-width:0!important;max-width:100%!important;padding:16px 12px!important;overflow-x:hidden!important}
+    #appView .page,#appView .card,#appView .grid,#appView .stats,#appView .form-grid{min-width:0!important;max-width:100%!important}
+    #appView .grid,#appView .stats,#appView .form-grid{grid-template-columns:minmax(0,1fr)!important}
+    #appView .card,#appView .stat{width:100%!important;overflow:hidden!important}
+    #appView .table-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important}
+    #appView .table{min-width:680px!important;width:max-content!important;max-width:none!important}
+    #appView .table th,#appView .table td{writing-mode:horizontal-tb!important;word-break:normal!important;white-space:nowrap!important}
+    #appView .release-head{flex-direction:column!important;align-items:flex-start!important}
+    #appView .toolbar{min-width:0!important;max-width:100%!important}
+    #appView select,#appView input,#appView textarea{max-width:100%!important}
+    #appView h1,#appView h2,#appView h3,#appView p,#appView label,#appView span,#appView button{writing-mode:horizontal-tb!important;word-break:normal!important}
+  }
+  @media (max-width:420px){#appView .content{padding:14px 10px!important}#appView .title{font-size:22px!important}#appView .subtitle{font-size:13px!important}#appView .top h1{font-size:16px!important}#appView .brand{font-size:17px!important}}
+  @media (max-width:760px){
+    #appView .map-card{display:block!important;width:100%!important;overflow:hidden!important}
+    #appView .map-shell{display:block!important;position:relative!important;width:100%!important;height:420px!important;min-height:420px!important;margin-top:12px!important;overflow:hidden!important}
+    #appView .map,#appView .leaflet-container{display:block!important;position:relative!important;width:100%!important;height:420px!important;min-height:420px!important;visibility:visible!important;background:#e9f0f5!important}
+    #appView .map-empty{z-index:500!important;text-align:center!important;padding:20px!important}
+    #appView .leaflet-control-zoom{z-index:800!important}
+  }
+  @media (max-width:420px){#appView .map-shell,#appView .map,#appView .leaflet-container{height:360px!important;min-height:360px!important}}
+  @media (max-width:760px){
+    /* The app shell must remain hidden until the login script changes its inline display state. */
+    #appView[style*="display:none"],#appView[style*="display: none"]{display:none!important}
+    #appView .eyebrow,#appView .subtitle,#appView .message,#appView .empty,#appView .location-list,#appView .location-list *{white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+    #appView .table-wrap{display:block!important;overflow-x:visible!important;overflow-y:visible!important}
+    #appView .table{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important}
+    #appView .table thead{display:none!important}
+    #appView .table tbody,#appView .table tr{display:block!important;width:100%!important}
+    #appView .table tr{padding:10px 0;border-bottom:1px solid var(--line)!important}
+    #appView .table td{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-width:0!important;max-width:100%!important;padding:6px 2px!important;border:0!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+    #appView .table td:before{flex:0 0 76px;color:var(--muted);font-size:12px;line-height:1.5}
+    #overviewVehicles .table td:nth-child(1):before,#vehicleTable .table td:nth-child(1):before{content:'设备'}
+    #overviewVehicles .table td:nth-child(2):before,#vehicleTable .table td:nth-child(2):before{content:'状态'}
+    #overviewVehicles .table td:nth-child(3):before,#vehicleTable .table td:nth-child(3):before{content:'最后上报'}
+    #overviewVehicles .table td:nth-child(4):before,#vehicleTable .table td:nth-child(4):before{content:'位置'}
+    #overviewVehicles .table td:nth-child(5):before,#vehicleTable .table td:nth-child(5):before{content:'里程'}
+    #overviewVehicles .table td:nth-child(6):before,#vehicleTable .table td:nth-child(6):before{content:'操作'}
+    #rawDataTable .table td:before{content:''!important;display:none!important}
+    #rawDataTable .table td{display:block!important}
+    #rawDataTable .table td:last-child{min-width:0!important;max-width:100%!important}
+    #rawDataTable pre{max-width:100%!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+    #appView .mini-actions{width:100%!important;justify-content:flex-start!important}
+  }
+  /* Mobile-native layer. Desktop styles above remain untouched. */
+  @media (max-width:760px){
+    html,body{background:#f4f6fa;-webkit-text-size-adjust:100%}
+    body{padding:0;overscroll-behavior-y:none}
+    .login-wrap{min-height:100dvh;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+    .login-box{border:0!important;border-radius:24px!important;padding:30px 22px!important;box-shadow:0 20px 50px #2135571c!important}
+    .login-box input{font-size:16px!important;min-height:48px}
+    .login-box button{min-height:48px;border-radius:12px}
+    #appView.shell{display:block!important;min-height:100dvh!important}
+    #appView[style*="display:none"],#appView[style*="display: none"]{display:none!important}
+    #appView .side{position:fixed!important;z-index:1200!important;inset:0 auto 0 0!important;width:min(84vw,320px)!important;height:100dvh!important;padding:max(24px,env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom))!important;background:#15233b!important;overflow-y:auto!important;transform:translateX(-104%)!important;transition:transform .24s cubic-bezier(.2,.8,.2,1)!important;box-shadow:16px 0 40px #0b162c38!important}
+    #appView.mobile-nav-open .side{transform:translateX(0)!important}
+    #appView .brand{padding:0 12px 24px!important;font-size:21px!important;overflow:visible!important}
+    #appView .brand small{display:block!important;margin:5px 0 0!important}
+    #appView .nav{display:grid!important;overflow:visible!important;gap:6px!important;white-space:normal!important}
+    #appView .nav button{display:flex!important;align-items:center!important;width:100%!important;min-height:48px!important;padding:12px 14px!important;border-radius:12px!important;font-size:15px!important;white-space:normal!important}
+    #appView .nav-icon{width:23px!important}
+    .mobile-nav-backdrop{display:block;position:fixed;z-index:1190;inset:0;background:#0b162c66;opacity:0;pointer-events:none;transition:opacity .2s}
+    #appView.mobile-nav-open .mobile-nav-backdrop{opacity:1;pointer-events:auto}
+    #appView .main{min-height:100dvh!important;overflow:visible!important}
+    #appView .top{position:sticky!important;z-index:1000!important;top:0!important;display:flex!important;min-height:60px!important;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))!important;gap:10px!important;background:#fffffff2!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;border-bottom:1px solid #e8ebf1!important;overflow:visible!important}
+    .mobile-menu-button{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border-radius:12px;background:#eef3ff;color:var(--blue);font-size:21px;font-weight:500}
+    #appView .top h1{flex:1!important;max-width:none!important;min-width:0!important;font-size:17px!important;font-weight:750!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+    #appView .account{flex:none!important;max-width:none!important;overflow:visible!important;gap:8px!important}
+    #appView #who{display:none!important}
+    #appView .avatar{width:36px;height:36px}
+    #appView .account .ghost{min-height:40px!important;padding:8px 11px!important}
+    #appView .content{padding:18px max(12px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important}
+    #appView .eyebrow{font-size:11px!important;margin-bottom:6px!important}
+    #appView .title{font-size:24px!important;letter-spacing:-.02em!important;margin-bottom:6px!important}
+    #appView .subtitle{font-size:13px!important;line-height:1.6!important;margin-bottom:18px!important}
+    #appView .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+    #appView .stat{padding:16px!important;border-radius:16px!important;overflow:visible!important}
+    #appView .stat-value{font-size:23px!important}
+    #appView .grid,#appView .form-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+    #appView .card{padding:17px!important;border-radius:18px!important;overflow:visible!important;box-shadow:0 6px 22px #2135570d!important}
+    #appView .map-card{padding:0!important;overflow:hidden!important}
+    #appView .toolbar{gap:10px!important;margin-bottom:14px!important}
+    #appView button,#appView .button,#appView select{min-height:44px}
+    #appView input,#appView select,#appView textarea{font-size:16px!important;border-radius:11px!important;padding:11px 12px!important}
+    #appView textarea{min-height:116px}
+    #appView .message,#appView .empty{line-height:1.6!important}
+    #appView .release-meta,#appView .coords,#appView .raw-help,#appView .location{white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+    #appView .release{border-radius:14px!important;padding:15px!important}
+    #appView .release .toolbar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important}
+    #appView .release .toolbar>*{display:flex;align-items:center;justify-content:center;text-align:center}
+    #appView .map-toolbar{padding:16px 14px 0!important}
+    #appView .map-toolbar .toolbar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    #appView .map-toolbar .toolbar select{grid-column:1/-1!important;width:100%!important}
+    #appView .map-shell,#appView .map,#appView .leaflet-container{height:clamp(320px,55dvh,480px)!important;min-height:320px!important}
+    #appView .location-list{padding:14px!important}
+    #appView .table-wrap{overflow:visible!important}
+    #appView .table{display:block!important;width:100%!important;min-width:0!important}
+    #appView .table thead{display:none!important}
+    #appView .table tbody,#appView .table tr{display:block!important;width:100%!important}
+    #appView .table tr{padding:12px 0!important;border-bottom:1px solid var(--line)!important}
+    #appView .table tr:last-child{border-bottom:0!important}
+    #appView .table td{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important;width:100%!important;padding:6px 0!important;border:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
+    #appView .table td::before{content:attr(data-label)!important;display:block!important;flex:0 0 78px!important;color:#8390a5!important;font-size:12px!important;font-weight:600!important;line-height:1.55!important}
+    #appView .table td[data-label="操作"]{display:block!important}
+    #appView .table td[data-label="操作"]::before{margin-bottom:8px!important}
+    #appView .mini-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+    #appView .mini-actions button{min-height:42px!important;padding:8px!important}
+    #rawData .card:first-of-type .toolbar{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+    #rawData .card:first-of-type .toolbar>*{width:100%!important;max-width:100%!important}
+    #rawData #rawDevice{width:100%!important}
+    #rawData .format-toggle{min-height:44px;display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;padding:8px 10px!important;border-radius:11px!important;background:#f5f7fb!important}
+    #rawData .format-toggle input{width:20px!important;height:20px!important;padding:0!important}
+    #rawData .raw-help p{display:grid!important;gap:3px!important;margin-bottom:12px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+    #rawData .raw-help p:last-child{margin-bottom:0!important}
+    #rawData .raw-help b{display:block!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;line-height:1.55!important}
+    #rawDataTable .table tr{margin-bottom:12px!important;padding:14px!important;border:1px solid var(--line)!important;border-radius:14px!important;background:#fff!important}
+    #rawDataTable .table td:last-child{display:block!important;margin-top:4px!important}
+    #rawDataTable .table td:last-child::before{margin-bottom:8px!important}
+    #rawDataTable pre{max-width:100%!important;max-height:320px!important;overflow:auto!important;padding:12px!important;border-radius:10px!important;font-size:12px!important;line-height:1.65!important;-webkit-overflow-scrolling:touch}
+  }
+  @media (max-width:430px){
+    #appView .content{padding-left:10px!important;padding-right:10px!important}
+    #appView .stats{grid-template-columns:minmax(0,1fr)!important}
+    #appView .card{padding:15px!important}
+    #appView .title{font-size:22px!important}
+    #appView .release .toolbar{grid-template-columns:minmax(0,1fr)!important}
+  }
+  @media (hover:none) and (pointer:coarse){
+    button,.button,select,input{min-height:44px}
+    button:active,.button:active{transform:scale(.98)}
+  }
+  </style>
+</head>
+<body>
+<template id="mobileChrome"><div class="mobile-nav-backdrop" aria-hidden="true"></div><button type="button" class="mobile-menu-button" aria-label="打开导航" aria-expanded="false">☰</button></template>
+<div id="loginView" class="login-wrap"><form class="login-box" onsubmit="login(event)"><div class="login-logo" aria-label="电动车"><svg viewBox="0 0 64 64" fill="none"><circle cx="17" cy="49" r="5" fill="white"/><circle cx="47" cy="49" r="5" fill="white"/><path d="M17 44h30l-8-15H25l-8 15Z" fill="white"/><path d="M36 29 42 15h8M42 15l-3-3" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 29h13" stroke="#3568e8" stroke-width="3" stroke-linecap="round"/></svg></div><h1>爱马士管理后台</h1><p>车辆、设备、位置与固件的一体化管理平台</p><div class="field"><label for="username">管理员账号</label><input id="username" value="" autocomplete="off"></div><div class="field"><label for="password">管理员密码</label><input id="password" type="password" autocomplete="current-password" autofocus></div><button type="submit">登录后台</button><div id="loginError" class="error"></div></form></div>
+<div id="appView" class="shell" style="display:none"><aside class="side"><div class="brand">爱马士<small>VEHICLE CONTROL CENTER</small></div><nav class="nav"><button class="active" data-page="overview"><i class="nav-icon">•</i><span>控制台</span></button><button data-page="vehicles"><i class="nav-icon">•</i><span>车辆管理</span></button><button data-page="locations"><i class="nav-icon">•</i><span>位置与轨迹</span></button><button data-page="events"><i class="nav-icon">•</i><span>启停记录</span></button><button data-page="firmware"><i class="nav-icon">•</i><span>固件 OTA</span></button><button data-page="settings"><i class="nav-icon">•</i><span>系统设置</span></button></nav></aside><section class="main"><header class="top"><h1 id="pageTitle">控制台</h1><div class="account"><span id="who"></span><div class="avatar">•</div><button class="ghost" onclick="logout()">退出</button></div></header><main class="content">
+<section id="overview" class="page active"><div class="eyebrow">爱马士管理后台 / 总览</div><h2 class="title">系统总览</h2><p class="subtitle">查看车辆在线状态、最新位置和平台运行情况。</p><div class="stats"><div class="stat"><div class="stat-label">车辆总数</div><div id="statVehicles" class="stat-value">•</div><div class="stat-note">已接入设备</div></div><div class="stat"><div class="stat-label">在线车辆</div><div id="statOnline" class="stat-value">•</div><div class="stat-note">4G / TCP 在线</div></div><div class="stat"><div class="stat-label">累计里程</div><div id="statMileage" class="stat-value">•</div><div class="stat-note">来自设备上报</div></div><div class="stat"><div class="stat-label">系统状态</div><div class="stat-value" style="color:var(--green)">正常</div><div class="stat-note">网关 API 可用</div></div></div><div class="grid"><div class="card"><h2>车辆状态</h2><div id="overviewVehicles" class="table-wrap"></div></div><div class="card"><h2>最新活动</h2><div id="activity" class="activity"><div class="empty">暂无活动记录</div></div></div></div></section>
+<section id="vehicles" class="page"><div class="eyebrow">爱马士管理后台 / 资产</div><h2 class="title">车辆管理</h2><p class="subtitle">管理已接入的车辆和硬件状态。</p><div class="card"><div class="toolbar"><button class="secondary" onclick="refreshAll()">刷新数据</button><span class="message">设备通过 4G 网关自动接入</span></div><div id="vehicleTable" class="table-wrap"></div></div></section>
+<section id="locations" class="page"><div class="eyebrow">爱马士管理后台 / 位置</div><h2 class="title">位置与轨迹</h2><p class="subtitle">地图显示车辆最后位置；选择车辆后可查看其上报轨迹。</p><div class="card map-card"><div class="map-toolbar"><div class="toolbar"><select id="mapDevice" onchange="selectMapDevice(this.value)" style="max-width:300px"><option value="">选择车辆</option></select><button class="secondary" onclick="fitMapToVehicles()">查看全部车辆</button><button class="secondary" onclick="refreshMap()">刷新地图</button></div><div id="mapMessage" class="message">正在读取车辆位置•</div></div><div class="map-shell"><div id="adminMap" class="map"></div><div id="mapEmpty" class="map-empty">暂无有效定位数据</div></div><div id="locationList" class="location-list"></div></div></section>
+<section id="events" class="page"><div class="eyebrow">爱马士管理后台 / 事件</div><h2 class="title">启停记录</h2><p class="subtitle">车辆状态由设备上报后生成记录。</p><div class="card events-table" id="eventsBox"><div class="empty">加载中•</div></div></section>
+<section id="firmware" class="page"><div class="eyebrow">爱马士管理后台 / 设备维护</div><h2 class="title">固件 OTA</h2><p class="subtitle">上传并发布 ESP32 固件；手机 App 只读取已发布版本号</p><div class="card"><h2>上传固件</h2><div class="form-grid"><div><label for="version">版本号</label><input id="version" placeholder="例如 2.2.0"></div><div><label for="file">固件文件</label><input id="file" type="file" accept=".bin,application/octet-stream"></div></div><div style="margin-top:14px"><label for="notes">更新说明</label><textarea id="notes" rows="3" placeholder="填写本次更新内容"></textarea></div><div class="toolbar" style="margin-top:15px"><button onclick="upload()">上传固件</button><span id="uploadMessage" class="message"></span></div></div><div class="card"><h2>版本列表</h2><div id="releases" class="message">加载中•</div></div></section>
+<section id="settings" class="page"><div class="eyebrow">车辆管理后台 / 平台</div><h2 class="title">系统设置</h2><p class="subtitle">当前服务运行参数与安全说明。</p><div class="card"><div class="location"><b>管理员账号</b>：由部署环境配置<br><b>认证方式</b>：HttpOnly 会话 Cookie<br><b>会话有效期</b>：由服务端环境配置<br><b>固件上限</b>：1.5 MiB<br><b>地图</b>：Leaflet + OpenStreetMap，后台不依赖地图 Key</div></div></section>
+<section id="rawData" class="page"><div class="eyebrow">爱马士管理后台 / 模块通信</div><h2 class="title">原始数据管理</h2><p class="subtitle">查看服务器与 4G 模块之间的通信原始帧，并向指定模块下发数据。</p><div class="card"><div class="toolbar"><select id="rawDevice" onchange="loadRawData()"><option value="">选择车辆</option></select><button class="secondary" onclick="loadRawData()">刷新数据</button><label class="format-toggle"><input id="rawFormatted" type="checkbox" onchange="renderRawData()">解析显示</label></div><div class="form-grid"><div><label for="rawPayload">发送原始数据</label><textarea id="rawPayload" rows="4" placeholder="例如：STATE"></textarea><button style="margin-top:10px" onclick="sendRawData()">通过 4G 发送</button><span id="rawMessage" class="message" style="margin-left:12px"></span></div><div><label>模块可识别数据及功能</label><div class="raw-help"><p><b>STATE / STATUS</b>：读取车辆电源、锁车、4G 和蜂鸣器状态。</p><p><b>LOCK / UNLOCK</b>：本地锁车或解锁状态反馈。</p><p><b>REMOTE_LOCK / REMOTE_UNLOCK</b>：远程锁车与远程解锁控制。</p><p><b>FIND_VEHICLE / ALARM_ON / ALARM_OFF</b>：启动或停止找车蜂鸣器。</p><p><b>OTA_BEGIN / OTA_CHUNK / OTA_CANCEL</b>：开始升级、传输固件分块或取消升级。</p></div></div></div></div><div class="card" style="margin-top:18px"><h2>通信原始帧</h2><div id="rawDataTable" class="table-wrap"><div class="empty">请选择车辆并刷新</div></div></div></section>
+</main></section></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+const $=s=>document.querySelector(s);let currentDevices={};let adminMap=null;let markers=new Map();let trackLayer=null;let selectedDevice='';let csrfToken='';
+const mobileChrome=$('#mobileChrome')?.content.cloneNode(true);if(mobileChrome){const backdrop=mobileChrome.querySelector('.mobile-nav-backdrop');const menuButton=mobileChrome.querySelector('.mobile-menu-button');$('#appView').prepend(backdrop);$('.top').prepend(menuButton);const setMobileNav=open=>{$('#appView').classList.toggle('mobile-nav-open',open);menuButton.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':''};menuButton.onclick=()=>setMobileNav(!$('#appView').classList.contains('mobile-nav-open'));backdrop.onclick=()=>setMobileNav(false);document.addEventListener('keydown',event=>{if(event.key==='Escape')setMobileNav(false)});window.closeMobileNav=()=>setMobileNav(false)}
+document.querySelector('.nav').insertAdjacentHTML('beforeend','<button data-page="rawData"><i class="nav-icon">•</i><span>原始数据</span></button>');
+const API_BASE='';
+async function api(path,options={}){options.credentials='include';options.headers={...(options.headers||{})};const method=(options.method||'GET').toUpperCase();if(path.startsWith('/api/admin/')&&path!='/api/admin/login'&&['POST','PUT','PATCH','DELETE'].includes(method)){options.headers['X-CSRF-Token']=csrfToken}const r=await fetch(API_BASE+path,options);const t=await r.text();let d;try{d=JSON.parse(t)}catch{d={error:t}}if(!r.ok)throw Error(d.error||`HTTP ${r.status}`);return d}
+function esc(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function formatTime(value){
+  if(!value)return '—';
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return esc(value);
+  const parts=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date);
+  const p=Object.fromEntries(parts.map(item=>[item.type,item.value]));
+  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}:${p.second}`;
+}
+async function login(e){e.preventDefault();const username=$('#username').value.trim();$('#loginError').textContent='登录中…';try{const d=await api('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password:$('#password').value})});csrfToken=d.csrf_token||'';localStorage.setItem('admin_username',username);showApp(d.username)}catch(err){$('#loginError').textContent='登录失败：'+err.message}}
+let refreshTimer=null;
+function showApp(name){$('#loginView').style.display='none';$('#appView').style.display='flex';$('#who').textContent='已登录：'+name;refreshAll();if(refreshTimer)clearInterval(refreshTimer);refreshTimer=setInterval(()=>{if(!document.hidden)refreshAll(false)},10000)}
+window.addEventListener('resize',()=>{if(!matchMedia('(max-width:760px)').matches)window.closeMobileNav?.();if(adminMap)setTimeout(()=>adminMap.invalidateSize(),80)});
+async function logout(){try{await api('/api/admin/logout',{method:'POST'})}finally{location.reload()}}
+function deviceRows(devices){const entries=Object.entries(devices||{});if(!entries.length)return '<div class="empty">暂无车辆数据</div>';return `<table class="table"><thead><tr><th>设备</th><th>状态</th><th>最后上报</th><th>位置</th><th>里程</th><th>操作</th></tr></thead><tbody>${entries.map(([id,d])=>{const p=d.location||{},key=encodeURIComponent(id);return `<tr><td data-label="设备">${esc(id)}</td><td data-label="状态"><span class="pill ${d.connected?'online':'offline'}"><i class="dot"></i>${d.connected?'在线':'离线'}</span></td><td data-label="最后上报">${formatTime(d.last_seen)}</td><td data-label="位置">${p.longitude!=null?`${esc(p.latitude)}, ${esc(p.longitude)}`:'—'}</td><td data-label="里程">${(Number(d.total_mileage_m||0)/1000).toFixed(2)} km</td><td data-label="操作"><div class="mini-actions"><button class="secondary" onclick="sendVehicleCommand('${key}','STATE')">状态</button><button class="secondary" onclick="sendVehicleCommand('${key}','ALARM_ON')">找车</button><button class="secondary" onclick="sendVehicleCommand('${key}','ALARM_OFF')">停止找车</button><button class="secondary" onclick="sendVehicleCommand('${key}','REMOTE_LOCK')">锁车</button><button class="secondary" onclick="sendVehicleCommand('${key}','REMOTE_UNLOCK')">解锁</button></div></td></tr>`}).join('')}</tbody></table>`}
+function render(devices){currentDevices=devices||{};const entries=Object.values(currentDevices);$('#statVehicles').textContent=entries.length;$('#statOnline').textContent=entries.filter(d=>d.connected).length;$('#statMileage').textContent=(entries.reduce((s,d)=>s+Number(d.total_mileage_m||0),0)/1000).toFixed(2)+' km';$('#overviewVehicles').innerHTML=deviceRows(currentDevices);$('#vehicleTable').innerHTML=deviceRows(currentDevices);populateDeviceSelect();populateRawDevices();renderMap()}
+async function refreshAll(showMessage=true){try{const d=await api('/api/v1/devices');render(d.devices);if(showMessage)$('#activity').innerHTML='<div class="message">设备数据已刷新</div>'}catch(e){$('#overviewVehicles').innerHTML='<div class="empty">暂时无法读取车辆数据：'+esc(e.message)+'</div>'}}
+async function sendVehicleCommand(encodedId,command){
+  const deviceId=decodeURIComponent(encodedId||'');
+  if(!deviceId){alert('没有可用的在线设—');return}
+  try{
+    await api('/api/admin/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({device_id:deviceId,command})});
+    $('#activity').innerHTML='<div class="message">已向 '+esc(deviceId)+' 下发 '+esc(command)+' 指令</div>';
+    setTimeout(refreshAll,800);
+  }catch(e){alert('指令下发失败：'+e.message)}
+}
+function initMap(){if(adminMap||!window.L)return;adminMap=L.map('adminMap',{zoomControl:true,attributionControl:true}).setView([28.17,112.93],12);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(adminMap)}
+function validPoint(d){const p=d&&d.location||{};const lat=Number(p.latitude),lon=Number(p.longitude);return Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180&&(lat!==0||lon!==0)?[lat,lon]:null}
+function pinIcon(online){return L.divIcon({className:'',html:`<div class="vehicle-pin ${online?'':'offline'}"><span>●</span></div>`,iconSize:[34,34],iconAnchor:[17,34]})}
+function populateDeviceSelect(){const select=$('#mapDevice');const old=selectedDevice;select.innerHTML='<option value="">选择车辆</option>'+Object.keys(currentDevices).map(id=>`<option value="${esc(id)}">${esc(id)}</option>`).join('');if(old&&currentDevices[old])select.value=old}
+function renderMap(){initMap();if(!adminMap)return;markers.forEach(m=>m.remove());markers.clear();const bounds=[];let count=0;for(const [id,d] of Object.entries(currentDevices)){const point=validPoint(d);if(!point)continue;const marker=L.marker(point,{icon:pinIcon(d.connected)}).addTo(adminMap).bindPopup(`<b>${esc(id)}</b><br>${d.connected?'4G 在线':'离线'}<br>${point[0].toFixed(6)}, ${point[1].toFixed(6)}`);markers.set(id,marker);bounds.push(point);count++}$('#mapEmpty').classList.toggle('hidden',count>0);$('#mapMessage').textContent=count?`已显示 ${count} 辆车辆的位置`:'暂无有效定位数据，等待车辆上报 GPS/基站位置';if(bounds.length&&!selectedDevice)adminMap.fitBounds(bounds,{padding:[35,35],maxZoom:16});renderLocationList();setTimeout(()=>adminMap.invalidateSize(),80)}
+function renderLocationList(){const rows=Object.entries(currentDevices).filter(([,d])=>validPoint(d)).map(([id,d])=>{const p=d.location;return `<div style="padding:9px 0;border-bottom:1px solid var(--line)"><h3>${esc(id)} <span class="pill ${d.connected?'online':'offline'}">${d.connected?'4G 在线':'离线'}</span></h3><div class="coords">纬度 ${Number(p.latitude).toFixed(7)}，经度 ${Number(p.longitude).toFixed(7)} · 最后上报：${formatTime(d.last_seen)}</div></div>`}).join('');$('#locationList').innerHTML=rows||'<div class="message">车辆尚未上报有效位置•</div>'}
+function fitMapToVehicles(){const points=Object.values(currentDevices).map(validPoint).filter(Boolean);if(points.length&&adminMap)adminMap.fitBounds(points,{padding:[35,35],maxZoom:16})}
+async function selectMapDevice(id){selectedDevice=id;const marker=markers.get(id);if(marker&&adminMap){adminMap.setView(marker.getLatLng(),16);marker.openPopup()}if(trackLayer){trackLayer.remove();trackLayer=null}if(!id)return;try{const d=await api('/api/v1/track?device_id='+encodeURIComponent(id)+'&limit=1000');const points=(d.points||[]).map(p=>[Number(p.latitude),Number(p.longitude)]).filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1]));if(points.length>1)trackLayer=L.polyline(points,{className:'track-line',weight:4,opacity:.78}).addTo(adminMap).bindPopup('车辆行驶轨迹');if(points.length)adminMap.fitBounds(points,{padding:[35,35],maxZoom:16})}catch(e){$('#mapMessage').textContent='轨迹读取失败：'+e.message}}
+function refreshMap(){renderMap();if(selectedDevice)selectMapDevice(selectedDevice)}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('#'+b.dataset.page).classList.add('active');$('#pageTitle').textContent=b.querySelector('span').textContent;if(b.dataset.page==='locations'){requestAnimationFrame(()=>{initMap();setTimeout(()=>{adminMap&&adminMap.invalidateSize&&adminMap.invalidateSize();renderMap()},120)})}if(b.dataset.page==='events')loadEvents();if(b.dataset.page==='firmware')loadReleases();if(b.dataset.page==='rawData'){populateRawDevices();ensureRawDevice();loadRawData()}if(matchMedia('(max-width:760px)').matches){window.closeMobileNav?.();b.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+function setupDropZone(){const input=$('#file');if(!input||input.dataset.dropReady)return;input.dataset.dropReady='1';const zone=document.createElement('div');zone.className='dropzone';zone.innerHTML='<div><strong>.bin 固件拖到这里</strong><small>或点击选择文件 · 支持直接拖拽上传</small></div>';input.parentElement.insertBefore(zone,input);input.style.display='none';const setFile=file=>{if(!file||(!file.name.toLowerCase().endsWith('.bin')&&file.type!=='application/octet-stream')){alert('请选择 .bin 固件文件');return}const dt=new DataTransfer();dt.items.add(file);input.files=dt.files;zone.innerHTML='<div><strong>'+esc(file.name)+'</strong><small>'+(file.size/1024).toFixed(1)+' KB · 已选择</small></div>'};zone.onclick=()=>input.click();zone.ondragover=e=>{e.preventDefault();zone.classList.add('dragover')};zone.ondragleave=()=>zone.classList.remove('dragover');zone.ondrop=e=>{e.preventDefault();zone.classList.remove('dragover');setFile(e.dataTransfer.files[0])};input.onchange=()=>setFile(input.files[0])}
+async function upload(){const f=$('#file').files[0],v=$('#version').value.trim();if(!f||!v){$('#uploadMessage').textContent='请选择固件并填写版本号';return}$('#uploadMessage').textContent='上传中—';try{const d=await api('/api/admin/firmware/upload',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Firmware-Version':v,'X-Firmware-Notes':encodeURIComponent($('#notes').value)},body:f});$('#uploadMessage').textContent='上传成功，SHA-256：'+d.sha256;loadReleases()}catch(e){$('#uploadMessage').textContent=e.message}}
+async function loadReleases(){try{const d=await api('/api/admin/firmware/list');$('#releases').innerHTML=d.releases.length?d.releases.map(x=>{const v=encodeURIComponent(x.version);const state=x.published?'已发布':'待发布';return `<div class="release"><div class="release-head"><b>v${esc(x.version)}</b><span class="pill ${x.published?'online':''}">${state}</span></div><div class="release-meta">${esc(x.release_notes||'暂无更新说明')}<br>${esc(x.size_bytes)} bytes · SHA-256 ${esc(x.sha256)}</div><div class="toolbar">${x.published?'':`<button onclick="publish('${esc(x.version)}')">发布版本</button>`}<a class="button secondary" href="${API_BASE}/api/admin/firmware/download?version=${v}">下载固件</a><button class="danger" onclick="removeRelease('${esc(x.version)}')">删除</button></div></div>`}).join(''):'<div class="empty">暂无固件版本</div>'}catch(e){$('#releases').textContent=e.message}}
+async function publish(v){try{await api('/api/admin/firmware/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:v})});loadReleases()}catch(e){alert(e.message)}}
+async function removeRelease(v){if(!confirm('确认删除 '+v+'—'))return;try{await api('/api/admin/firmware?version='+encodeURIComponent(v),{method:'DELETE'});loadReleases()}catch(e){alert(e.message)}}
+async function loadEvents(){const box=$('#eventsBox');try{const d=await api('/api/admin/events?limit=200');box.innerHTML=d.events.length?`<table class="table"><thead><tr><th>时间</th><th>设备</th><th>模式</th><th>车辆电源</th><th>4G</th><th>RDY</th></tr></thead><tbody>${d.events.map(e=>`<tr><td data-label="时间">${formatTime(e.timestamp)}</td><td data-label="设备">${esc(e.device_id)}</td><td data-label="模式">${esc(e.mode||'—')}</td><td data-label="车辆电源">${e.power?'开启':'关闭'}</td><td data-label="4G">${e.air?'正常':'异常'}</td><td data-label="RDY">${e.rdy?'正常':'异常'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">暂无设备状态记录</div>'}catch(e){box.innerHTML='<div class="empty">读取记录失败：'+esc(e.message)+'</div>'}}
+let rawFrames=[];
+function ensureRawDevice(){const s=$('#rawDevice');if(!s)return; if(!s.options.length||s.options.length===1){s.innerHTML='<option value="niu-g0">niu-g0</option>';s.value='niu-g0'}}
+function populateRawDevices(){const s=$('#rawDevice');if(!s)return;const old=s.value;s.innerHTML='<option value="">选择车辆</option>'+Object.keys(currentDevices).map(id=>`<option value="${esc(id)}">${esc(id)}</option>`).join('');if(old&&currentDevices[old])s.value=old;else if(Object.keys(currentDevices).length)s.value=Object.keys(currentDevices)[0]}
+function prettyRaw(value){const text=String(value??'').trim();try{return JSON.stringify(JSON.parse(text),null,2)}catch{}const parts=text.split(',').map(x=>x.trim()).filter(Boolean);if(parts.length>1&&parts.slice(1).some(x=>x.includes('='))){const obj={消息类型:parts[0]};for(const item of parts.slice(1)){const i=item.indexOf('=');if(i>0)obj[item.slice(0,i).trim()]=item.slice(i+1).trim()}return JSON.stringify(obj,null,2)}return text}
+function renderRawData(){const box=$('#rawDataTable');if(!box)return;box.innerHTML=rawFrames.length?`<table class="table"><thead><tr><th>时间</th><th>方向</th><th>传输</th><th>识别类型</th><th>数据</th></tr></thead><tbody>${rawFrames.map(x=>`<tr><td data-label="时间">${formatTime(x.received_at)}</td><td data-label="方向">${esc(x.direction==='INBOUND'?'模块 → 服务器':'服务器 → 模块')}</td><td data-label="传输">4G</td><td data-label="识别类型"><span class="pill ${x.recognized_type==='UNRECOGNIZED'?'offline':'online'}">${esc(x.recognized_type||'UNRECOGNIZED')}</span></td><td data-label="${$('#rawFormatted').checked?'解析结果':'原始帧'}"><pre>${esc($('#rawFormatted').checked?prettyRaw(x.payload):x.payload)}</pre></td></tr>`).join('')}</tbody></table>`:'<div class="empty">暂无原始数据</div>'}
+async function loadRawData(){const device=$('#rawDevice')?.value;if(!device)return;try{const d=await api('/api/admin/raw-data?device_id='+encodeURIComponent(device)+'&limit=200');rawFrames=d.items||[];renderRawData()}catch(e){$('#rawDataTable').innerHTML='<div class="empty">读取失败：'+esc(e.message)+'</div>'}}
+async function sendRawData(){const device=$('#rawDevice')?.value,payload=$('#rawPayload')?.value.trim();if(!device||!payload){$('#rawMessage').textContent='请选择车辆并填写原始数据';return}try{await api('/api/admin/raw-data/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({device_id:device,payload,transport:'4G'})});$('#rawMessage').textContent='已发送到 4G 模块';$('#rawPayload').value='';setTimeout(loadRawData,300)}catch(e){$('#rawMessage').textContent='发送失败：'+e.message}}
+async function boot(){const remembered=localStorage.getItem('admin_username');if(remembered)$('#username').value=remembered;try{const d=await api('/api/admin/session');csrfToken=d.csrf_token||'';showApp(d.username)}catch{}}
+setupDropZone();boot();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
