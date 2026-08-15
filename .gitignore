@@ -1,0 +1,34 @@
+# Local secrets and machine-specific configuration
+app/local.properties
+app/local-secrets.properties
+app/release/*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+*.env.local
+
+# Build outputs and caches
+**/build/
+.gradle/
+.gradle-home/
+.platformio-core/
+.pio/
+**/__pycache__/
+*.pyc
+
+# Release artifacts and private source assets
+*.apk
+*.aab
+*.bin
+*.log
+*.blend
+docs/m100_reference_images/
+docs/*.obj
+docs/*.wrl
+
+# IDE/editor files
+.idea/
+*.iml
+.vscode/
