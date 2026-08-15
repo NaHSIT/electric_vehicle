@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   备份规则示例文件，需要时取消注释并按应用数据要求进行配置。
+   规则说明请参考 Android 官方自动备份文档。
+   注意：API 31 以下版本的设备不会读取此文件。
+-->
+<full-backup-content>
+    <!--
+   <include domain="sharedpref" path="."/>
+   <exclude domain="sharedpref" path="device.xml"/>
+-->
+</full-backup-content>

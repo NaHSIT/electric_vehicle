@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">爱马士</string>
+    <string name="ble_service_name">爱马士车辆连接服务</string>
+</resources>
